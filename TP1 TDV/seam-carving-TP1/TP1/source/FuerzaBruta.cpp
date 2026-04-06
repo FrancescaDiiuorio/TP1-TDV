@@ -1,6 +1,10 @@
 #include "FuerzaBruta.h"
-using namespace std
-#include algorithm
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+
+
 
 double calcularCosto(const vector<int>& seq, const vector<vector<double>>& energia) {
     if (seq.empty()) return 1e18; // Valor gigante para ramas invalidas
@@ -11,7 +15,7 @@ double calcularCosto(const vector<int>& seq, const vector<vector<double>>& energ
     return total;
 }
 
-   0 1       n
+// 0 1       n
 //[1,3, ... ,4] 
 //[9,3, ... ,2]
 //[1,2, ... ,1]
@@ -20,7 +24,7 @@ double calcularCosto(const vector<int>& seq, const vector<vector<double>>& energ
 // n filas
 // m columnas
 
-vector<int> minimaEnergia(const vector<int> &SeqActual_1,
+vector<int> SeqminimaEnergia(const vector<int> &SeqActual_1,
                           const vector<int> &SeqActual_2,
                           const vector<int> &SeqActual_3,
                           const vector<vector<double>>& energia) {
@@ -43,8 +47,9 @@ vector<int> FuerzaBrutaAUX(const vector<vector<double>>& energia, vector<int> Se
     int n = energia.size();
     int m = energia[0].size();
     vector<int> res(n);
+    SeqActual.push_back(columnaActual);
     
-    if (filaActual == n) {return SeqActual;}
+    if (filaActual == n-1) {return SeqActual;}
 
 
     else 
@@ -70,7 +75,7 @@ vector<int> FuerzaBrutaAUX(const vector<vector<double>>& energia, vector<int> Se
             SeqActual_3 = FuerzaBrutaAUX(energia, SeqActual_3, filaActual + 1, columnaActual + 1);
         }
 
-        res = minimaEnergia(SeqActual_1, SeqActual_2, SeqActual_3, energia);
+        res = SeqminimaEnergia(SeqActual_1, SeqActual_2, SeqActual_3, energia);
 
         return res;
 
@@ -80,7 +85,6 @@ vector<int> FuerzaBrutaAUX(const vector<vector<double>>& energia, vector<int> Se
 vector<int> encontrarSeamFuerzaBruta(const vector<vector<double>>& energia) {
 
     //Tamano de la matriz nxm
-    int n = energia.size();
     int m = energia[0].size();
     vector<int> mejorSeam;
     double minEnergiaGlobal = 1e18;
@@ -102,3 +106,4 @@ vector<int> encontrarSeamFuerzaBruta(const vector<vector<double>>& energia) {
     
     return mejorSeam;
 }
+
