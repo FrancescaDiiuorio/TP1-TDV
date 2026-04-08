@@ -3,8 +3,7 @@
 #include <algorithm>
 using namespace std;
 
-
-
+namespace {
 
 double calcularCosto(const vector<int>& seq, const vector<vector<double>>& energia) {
     if (seq.empty()) return 1e18; // Valor gigante para ramas invalidas
@@ -42,14 +41,16 @@ vector<int> SeqminimaEnergia(const vector<int> &SeqActual_1,
     return SeqActual_3;
 }
 
+} // namespace
+
 vector<int> FuerzaBrutaAUX(const vector<vector<double>>& energia, vector<int> SeqActual, int filaActual, int columnaActual){
     //Tamano de la matriz nxm
     int n = energia.size();
     int m = energia[0].size();
     vector<int> res(n);
-    SeqActual.push_back(columnaActual);
     
-    if (filaActual == n-1) {return SeqActual;}
+    
+    if (filaActual == n) {return SeqActual;}
 
 
     else 
@@ -78,7 +79,6 @@ vector<int> FuerzaBrutaAUX(const vector<vector<double>>& energia, vector<int> Se
         res = SeqminimaEnergia(SeqActual_1, SeqActual_2, SeqActual_3, energia);
 
         return res;
-
     }    
 }
 

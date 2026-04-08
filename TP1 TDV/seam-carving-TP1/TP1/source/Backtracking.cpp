@@ -3,6 +3,7 @@
 #include <algorithm>
 using namespace std;
 
+namespace {
 
 double calcularCosto(const vector<int>& seq, const vector<vector<double>>& energia) {
     if (seq.empty()) return 1e18; // Valor gigante para ramas invalidas
@@ -12,7 +13,6 @@ double calcularCosto(const vector<int>& seq, const vector<vector<double>>& energ
     }
     return total;
 }
-
 
 double calcularMinEnergiaGlobal(const vector<vector<double>> &energia, int n, int m){
     double res = 0;
@@ -55,7 +55,6 @@ double calcularMinEnergiaGlobal(const vector<vector<double>> &energia, int n, in
         }
     }
     return res;
-
 }
 
 vector<int> SeqminimaEnergia(const vector<int> &SeqActual_1,
@@ -76,31 +75,31 @@ vector<int> SeqminimaEnergia(const vector<int> &SeqActual_1,
     return SeqActual_3;
 }
 
+} // namespace
+
 vector<int> backtrackingAUX(const vector<vector<double>> & energia, vector<int> seqActual, double minEnergiaGlobal, int filaActual, int columnaActual, double costo_acumulado_actual){
     int n = energia.size();
     int m = energia[0].size();
     vector<int> res(m);
-    seqActual.push_back(columnaActual);
-    if(filaActual == n-1){
+    
+    if(filaActual == n){
         return seqActual;
     }
     else{
-
-
+        seqActual.push_back(columnaActual);
         costo_acumulado_actual += energia[filaActual][columnaActual];
         if(costo_acumulado_actual <= minEnergiaGlobal){
 
-
             // Sigo en la misma columna
             vector<int> SeqActual_1 = seqActual;
-            SeqActual_1.push_back(columnaActual);
+            // SeqActual_1.push_back(columnaActual);
             SeqActual_1 = backtrackingAUX(energia, SeqActual_1, minEnergiaGlobal, filaActual + 1, columnaActual, costo_acumulado_actual);
 
             // Bajo a la diagonal izquierda, si no me paso de rango de columnas (rama valida)
             vector<int> SeqActual_2 = {};
             if(columnaActual >= 1){
                 SeqActual_2 = seqActual;
-                SeqActual_2.push_back(columnaActual - 1);
+                //SeqActual_2.push_back(columnaActual - 1);
                 SeqActual_2 = backtrackingAUX(energia, SeqActual_2,minEnergiaGlobal, filaActual + 1, columnaActual - 1, costo_acumulado_actual);
             }
 
@@ -108,7 +107,7 @@ vector<int> backtrackingAUX(const vector<vector<double>> & energia, vector<int> 
             vector<int> SeqActual_3 = {};
             if(columnaActual < m - 1){ 
                 SeqActual_3 = seqActual;
-                SeqActual_3.push_back(columnaActual + 1);
+                //SeqActual_3.push_back(columnaActual + 1);
                 SeqActual_3 = backtrackingAUX(energia, SeqActual_3,minEnergiaGlobal, filaActual + 1, columnaActual + 1, costo_acumulado_actual);
             }
             res = SeqminimaEnergia(SeqActual_1, SeqActual_2, SeqActual_3, energia);
@@ -117,11 +116,7 @@ vector<int> backtrackingAUX(const vector<vector<double>> & energia, vector<int> 
         }else{
             return {};
         }
-
-
     }
-
-
 }
 
 vector<int> encontrarSeamBacktracking(const vector<vector<double>>& energia) {
@@ -136,10 +131,9 @@ vector<int> encontrarSeamBacktracking(const vector<vector<double>>& energia) {
         vector<int> seq_actual = backtrackingAUX(energia, {}, minEnergiaGlobal, 0, i, 0);
         double energiaActual = calcularCosto(seq_actual, energia);
         
-        if (energiaActual < minEnergiaGlobal) {
+        if (energiaActual <= minEnergiaGlobal) {
             minEnergiaGlobal = energiaActual;
             mejorSeam = seq_actual;
-
         }
     }
     return mejorSeam;

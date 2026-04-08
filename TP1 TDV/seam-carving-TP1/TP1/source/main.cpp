@@ -59,7 +59,7 @@ void imprimirSeam(const std::vector<int>& seam, const std::vector<std::vector<do
 void modoNumerico(const std::string& rutaEntrada, const std::string& algoritmo) {
     std::vector<std::vector<double>> energia = leerMatrizEnergia(rutaEntrada);
 
-    std::cout << "Matriz de energía:\n";
+    std::cout << "Matriz de energia:\n";
     imprimirMatriz(energia);
     std::cout << "\n";
 
